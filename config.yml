@@ -1,0 +1,67 @@
+# QlikSense to Power BI Migration Accelerator Configuration
+
+# QlikSense Server Configuration
+qlikSense:
+  serverUrl: "qlik-server.company.com"
+  port: 4747
+  virtualProxy: ""  # Leave empty if not using virtual proxy
+  useSSL: true
+  
+  # Authentication Configuration
+  auth:
+    type: "header"  # Options: certificate, header, jwt
+    
+    # For header authentication
+    headerName: "X-Qlik-User"
+    headerValue: "UserDirectory=INTERNAL;UserId=admin"
+    
+    # For certificate authentication (uncomment if using)
+    # certificatePath: "/path/to/client.pfx"
+    # certificatePassword: "cert-password"
+    
+    # For basic auth (uncomment if using)
+    # username: "admin"
+    # password: "password"
+
+# Power BI Configuration
+powerBI:
+  tenantId: "your-tenant-id"
+  clientId: "your-client-id"
+  clientSecret: "your-client-secret"
+  workspaceId: "your-workspace-id"
+  apiUrl: "https://api.powerbi.com/v1.0/myorg"
+
+# Migration Settings
+migration:
+  # Automatically migrate after transformation (true) or just prepare artifacts (false)
+  autoMigrate: false
+  
+  # Output directory for migration artifacts
+  outputDirectory: "./output"
+  
+  # Generate detailed migration reports
+  generateReports: true
+  
+  # Validate data after migration
+  validateData: true
+  
+  # Number of apps to process in parallel
+  batchSize: 5
+  
+  # Thread pool size for parallel processing
+  threadPoolSize: 4
+
+# Database Configuration (for metadata storage)
+database:
+  type: "h2"  # Options: h2, postgresql, mysql
+  url: "jdbc:h2:./migration_db"
+  username: "sa"
+  password: ""
+  driver: "org.h2.Driver"
+  
+  # For PostgreSQL (uncomment if using)
+  # type: "postgresql"
+  # url: "jdbc:postgresql://localhost:5432/migration"
+  # username: "postgres"
+  # password: "postgres"
+  # driver: "org.postgresql.Driver"
